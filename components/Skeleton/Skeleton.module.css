@@ -1,0 +1,33 @@
+@reference "../../app/globals.css";
+
+.skeleton {
+  @apply bg-light border border-lighter rounded-lg p-8 flex flex-col gap-8;
+}
+
+.header {
+  @apply flex items-center gap-8;
+}
+
+.avatar {
+  @apply size-16 shrink-0 rounded-full bg-lighter animate-pulse;
+}
+
+.titles {
+  @apply flex flex-col gap-4 flex-1;
+}
+
+.body {
+  @apply flex flex-col gap-4;
+}
+
+.line {
+  @apply h-4 rounded-md bg-lighter animate-pulse;
+}
+
+.short {
+  width: 75%;
+}
+
+.medium {
+  width: 60%;
+}
