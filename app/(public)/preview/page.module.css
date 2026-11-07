@@ -1,5 +1,9 @@
 @reference "../../globals.css";
 
+.row {
+  @apply flex items-center gap-4 mb-8;
+}
+
 .grid {
   @apply grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3;
 }
