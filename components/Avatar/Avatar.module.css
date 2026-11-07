@@ -1,0 +1,5 @@
+@reference "../../app/globals.css";
+
+.avatar {
+  @apply inline-flex items-center justify-center size-10 rounded-full bg-primary text-dark font-bold text-sm select-none;
+}
