@@ -32,7 +32,7 @@ Use the following format for making the commit message:
 ## Output:
 
 1. Show summary of changes currently staged
-2. Propose commit message with appropriate emoji
+2. Propose commit message with appropriate emoji, omit the 'Co-Authored-By:' line.
 3. Ask for confirmation before committing
 
 DO NOT auto-commit - wait for user approval, and only commit if the user says so.
