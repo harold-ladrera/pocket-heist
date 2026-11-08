@@ -1,0 +1,47 @@
+{
+  "session_id": "804a0e47-bab7-4f02-a6e9-54623eabd810",
+  "transcript_path": "C:\\Users\\harol\\.claude\\projects\\C--POCKET-HEIST\\804a0e47-bab7-4f02-a6e9-54623eabd810.jsonl",
+  "cwd": "C:\\POCKET_HEIST",
+  "scratchpad_dir": "C:\\Users\\harol\\AppData\\Local\\Temp\\claude\\fe82ffc6645281c1\\804a0e47-bab7-4f02-a6e9-54623eabd810\\scratchpad",
+  "prompt_id": "48e8986d-c938-412a-bdc3-068d35ca5ae9",
+  "permission_mode": "acceptEdits",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "C:\\POCKET_HEIST\\app\\(public)\\page.tsx",
+    "old_string": "Tiny missions. Big office mischief.",
+    "new_string": "Small heists. Big mischief.",
+    "replace_all": false
+  },
+  "tool_response": {
+    "filePath": "C:\\POCKET_HEIST\\app\\(public)\\page.tsx",
+    "oldString": "Tiny missions. Big office mischief.",
+    "newString": "Small heists. Big mischief.",
+    "originalFile": "// this page should be used only as a splash page to decide where a user should be navigated to\n// when logged in --> to /heists\n// when not logged in --> to /login\n\nimport { Clock8 } from \"lucide-react\"\n\nexport default function Home() {\nreturn (\n<div className=\"center-content\">\n<div className=\"page-content\">\n<h1>\n  P<Clock8 className=\"logo\" strokeWidth={2.75} />\n  cket Heist\n</h1>\n<div>Tiny missions. Big office mischief.</div>\n<p>\n  Welcome to Pocket Heist, the secret game your whole office is already\n  playing. Assemble your crew, pick a harmless target, and pull off\n  pocket-sized capers like swapping the stapler or hiding the good\n  markers. Log your missions, keep score, and see who&apos;s the\n  sneakiest operative on the team.\n</p>\n</div>\n</div>\n  )\n}\n",
+    "structuredPatch": [
+      {
+        "oldStart": 12,
+        "oldLines": 7,
+        "newStart": 12,
+        "newLines": 7,
+        "lines": [
+          "   P<Clock8 className=\"logo\" strokeWidth={2.75} />",
+          "   cket Heist",
+          " </h1>",
+          "-<div>Tiny missions. Big office mischief.</div>",
+          "+<div>Small heists. Big mischief.</div>",
+          " <p>",
+          "   Welcome to Pocket Heist, the secret game your whole office is already",
+          "   playing. Assemble your crew, pick a harmless target, and pull off"
+        ]
+      }
+    ],
+    "userModified": false,
+    "replaceAll": false
+  },
+  "tool_use_id": "toolu_019DHUqXQymfiXo4hEC2d9iV",
+  "duration_ms": 31
+}
