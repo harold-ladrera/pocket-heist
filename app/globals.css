@@ -49,3 +49,38 @@ svg.logo {
 .form-title {
   @apply text-center text-xl font-bold;
 }
+
+/* auth form styles */
+.auth-card {
+  @apply w-full max-w-md mx-auto my-4 px-4;
+}
+.form {
+  @apply flex flex-col gap-5 mt-8;
+}
+.form-field {
+  @apply flex flex-col gap-2 min-w-0;
+}
+.form-label {
+  @apply text-sm font-medium text-heading;
+}
+.form-input {
+  @apply w-full min-w-0 px-4 py-2 rounded-lg bg-lighter text-heading border border-lighter outline-none transition-colors;
+}
+.form-input:focus {
+  @apply border-primary;
+}
+.form-input[aria-invalid="true"] {
+  @apply border-error;
+}
+.form-error {
+  @apply text-sm text-error;
+}
+.form-link {
+  @apply text-center text-sm;
+}
+.form-link a {
+  @apply text-primary font-medium underline-offset-4;
+}
+.form-link a:hover {
+  @apply underline;
+}
