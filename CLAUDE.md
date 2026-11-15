@@ -15,12 +15,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Pocket Heist is a Next.js 16 (App Router) + React 19 + TypeScript app styled with Tailwind v4 plus CSS Modules, with icons from `lucide-react`. It is currently a UI skeleton: there is no backend, database, or auth yet.
 
 - **Route groups split public vs. authenticated areas**, each with its own layout:
-  - `app/(public)/` — `/` (splash), `/signup`, `/preview`. Layout wraps children in `<main className="public">`.
+  - `app/(public)/` — `/` (splash), `/login`, `/signup`, `/preview`. Layout wraps children in `<main className="public">`.
   - `app/(dashboard)/` — `/heists`, `/heists/create`, `/heists/[id]`. Layout renders `<Navbar />` above `<main>`.
-- `/` is meant to be a splash that redirects to `/heists` when logged in and `/login` when not. That redirect and a `/login` route are not implemented.
-- There is no `app/layout.tsx` root layout at present; Next requires one (with `<html>`/`<body>`) for `next dev`/`build` to work, so add it before relying on the app running.
+- `/` is meant to be a splash that redirects to `/heists` when logged in and `/login` when not. That redirect is not implemented yet; the page is static.
+- `app/layout.tsx` is the root layout (metadata + `globals.css`); the route-group layouts nest inside it.
+- `LoginForm` and `SignupForm` (client components, using `PasswordInput`) validate on the client only and submit to a placeholder `console.log`; real auth is still pending.
 - **Components** live in `components/<Name>/` as `<Name>.tsx` + `<Name>.module.css` + an `index.ts` that re-exports the default (`export { default } from "./Navbar"`). Import via the `@/` alias (`@/components/Navbar`), which maps to the repo root.
-- **Global styles / shared utility classes** (e.g. `page-content`, `center-content`, `logo`) are in `app/globals.css`.
+- **Global styles / shared utility classes** (e.g. `page-content`, `center-content`, `logo`, plus form classes like `form`, `form-field`, `form-input`, `btn`) are in `app/globals.css`.
+
+## Workflow
+
+- Feature work is spec-driven: `/spec <idea>` (`.claude/commands/spec.md`) writes a spec to `_specs/` (template: `_specs/template.md`) and creates a branch; implementation plans live in `_plans/`. `/component` builds UI components TDD-style and `/commit-message` drafts commit messages.
 
 ## Testing
 
