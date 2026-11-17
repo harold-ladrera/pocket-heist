@@ -46,6 +46,12 @@ svg.logo {
 .btn:hover {
   @apply bg-secondary;
 }
+.btn-gradient {
+  @apply inline-flex items-center gap-2 h-10 pl-4 pr-4 rounded-[10px] text-base text-white tracking-tight bg-linear-to-r from-[#9810fa] to-[#e60076] transition-opacity;
+}
+.btn-gradient:hover {
+  @apply opacity-90;
+}
 .form-title {
   @apply text-center text-xl font-bold;
 }
