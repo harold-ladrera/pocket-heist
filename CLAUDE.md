@@ -17,7 +17,8 @@ Pocket Heist is a Next.js 16 (App Router) + React 19 + TypeScript app styled wit
 - **Route groups split public vs. authenticated areas**, each with its own layout:
   - `app/(public)/` — `/` (splash), `/login`, `/signup`, `/preview`. Layout wraps children in `<main className="public">`.
   - `app/(dashboard)/` — `/heists`, `/heists/create`, `/heists/[id]`. Layout renders `<Navbar />` above `<main>`.
-- `/` is meant to be a splash that redirects to `/heists` when logged in and `/login` when not. That redirect is not implemented yet; the page is static.
+- **Route protection** is client-side in the group layouts using `useUser`: `(public)` redirects logged-in users to `/heists`, `(dashboard)` redirects logged-out users to `/login` (via `router.replace`), and both show `<Loader />` until auth status is known.
+- `/` is meant to be a splash that redirects to `/login` when logged out. That redirect is not implemented yet; the page is static (logged-in users are already sent to `/heists` by the `(public)` layout).
 - `app/layout.tsx` is the root layout (metadata + `globals.css`); the route-group layouts nest inside it.
 - `LoginForm` and `SignupForm` (client components, using `PasswordInput`) validate on the client only and submit to a placeholder `console.log`; real auth is still pending.
 - **Components** live in `components/<Name>/` as `<Name>.tsx` + `<Name>.module.css` + an `index.ts` that re-exports the default (`export { default } from "./Navbar"`). Import via the `@/` alias (`@/components/Navbar`), which maps to the repo root.
