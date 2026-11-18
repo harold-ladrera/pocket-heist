@@ -12,6 +12,18 @@
   @apply font-bold text-xl;
 }
 
+.siteNav ul {
+  @apply flex items-center gap-4;
+}
+
+.logoutBtn {
+  @apply h-10 px-4 rounded-[10px] bg-lighter text-heading border border-body/30 cursor-pointer;
+}
+
+.logoutBtn:hover {
+  @apply border-body/60;
+}
+
 svg.logo {
   display: inline-block;
 }
