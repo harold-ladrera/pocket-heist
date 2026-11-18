@@ -2,20 +2,60 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
 import PasswordInput from "@/components/PasswordInput";
+import { auth, db } from "@/lib/firebase";
+import { generateCodename } from "@/lib/codename";
 
 type Errors = { email?: string; password?: string; confirmPassword?: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const GENERIC_ERROR = "Something went wrong. Please try again.";
+
+// Maps a Firebase Auth error to a field error or a form-level message.
+function mapAuthError(error: unknown): {
+  field?: keyof Errors;
+  message: string;
+} {
+  const code = (error as { code?: string } | null)?.code;
+  switch (code) {
+    case "auth/email-already-in-use":
+      return {
+        field: "email",
+        message: "An account with this email already exists",
+      };
+    case "auth/invalid-email":
+      return { field: "email", message: "Enter a valid email address" };
+    case "auth/weak-password":
+    case "auth/password-does-not-meet-requirements":
+      return {
+        field: "password",
+        message: "Password is too weak. Use at least 6 characters.",
+      };
+    case "auth/network-request-failed":
+      return { message: "Network error. Check your connection and try again." };
+    case "auth/too-many-requests":
+      return { message: "Too many attempts. Please try again later." };
+    default:
+      return { message: GENERIC_ERROR };
+  }
+}
+
 export default function SignupForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errors, setErrors] = useState<Errors>({});
+  const [formError, setFormError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
 
     const next: Errors = {};
     if (!email.trim()) next.email = "Email is required";
@@ -29,11 +69,33 @@ export default function SignupForm() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    // placeholder until real auth exists; never log the raw password
-    console.log("Signup submitted", {
-      email: email.trim(),
-      password: "*".repeat(password.length),
-    });
+    setFormError("");
+    setSubmitting(true);
+
+    try {
+      const { user } = await createUserWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password,
+      );
+
+      // The account exists and is signed in; failures below are logged, not
+      // surfaced, so the user isn't prompted to retry a signup that succeeded.
+      try {
+        const codename = generateCodename();
+        await updateProfile(user, { displayName: codename });
+        await setDoc(doc(db, "users", user.uid), { id: user.uid, codename });
+      } catch (profileError) {
+        console.error("Failed to set up user profile", profileError);
+      }
+
+      router.push("/heists");
+    } catch (error) {
+      const { field, message } = mapAuthError(error);
+      if (field) setErrors({ [field]: message });
+      else setFormError(message);
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -80,8 +142,14 @@ export default function SignupForm() {
         error={errors.confirmPassword}
       />
 
-      <button type="submit" className="btn">
-        Sign Up
+      {formError && (
+        <p role="alert" className="form-error">
+          {formError}
+        </p>
+      )}
+
+      <button type="submit" className="btn" disabled={submitting}>
+        {submitting ? "Signing up…" : "Sign Up"}
       </button>
 
       <p className="form-link">

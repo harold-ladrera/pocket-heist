@@ -1,6 +1,19 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Each user may read their own profile and create it once, with exactly
+    // { id, codename }. NOTE: the test-mode wildcard below still grants broader
+    // access (rules are OR-ed) until it is removed or expires.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['id', 'codename'])
+        && request.resource.data.keys().hasAll(['id', 'codename'])
+        && request.resource.data.id == userId
+        && request.resource.data.codename is string;
+    }
+
     // Test mode: open read/write access until the date below. Replace before then.
     match /{document=**} {
       allow read, write: if request.time < timestamp.date(2026, 12, 17);
