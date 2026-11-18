@@ -81,6 +81,9 @@ svg.logo {
 .form-error {
   @apply text-sm text-error;
 }
+.form-success {
+  @apply text-center text-sm text-success;
+}
 .form-link {
   @apply text-center text-sm;
 }

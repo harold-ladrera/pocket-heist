@@ -2,19 +2,49 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import PasswordInput from "@/components/PasswordInput";
+import { auth } from "@/lib/firebase";
 
 type Errors = { email?: string; password?: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const GENERIC_ERROR = "Something went wrong. Please try again.";
+
+// Maps a Firebase Auth error to a form-level message. Wrong email and wrong
+// password share one message so account existence isn't leaked.
+function mapAuthError(error: unknown): string {
+  const code = (error as { code?: string } | null)?.code;
+  switch (code) {
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      return "Incorrect email or password";
+    case "auth/invalid-email":
+      return "Enter a valid email address";
+    case "auth/user-disabled":
+      return "This account has been disabled";
+    case "auth/too-many-requests":
+      return "Too many attempts. Please try again later.";
+    case "auth/network-request-failed":
+      return "Network error. Check your connection and try again.";
+    default:
+      return GENERIC_ERROR;
+  }
+}
+
 export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Errors>({});
+  const [formError, setFormError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
 
     const next: Errors = {};
     if (!email.trim()) next.email = "Email is required";
@@ -25,11 +55,24 @@ export default function LoginForm() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    // placeholder until real auth exists; never log the raw password
-    console.log("Login submitted", {
-      email: email.trim(),
-      password: "*".repeat(password.length),
-    });
+    setFormError("");
+    setSubmitting(true);
+
+    try {
+      await signInWithEmailAndPassword(auth, email.trim(), password);
+      setLoggedIn(true);
+    } catch (error) {
+      setFormError(mapAuthError(error));
+      setSubmitting(false);
+    }
+  }
+
+  if (loggedIn) {
+    return (
+      <p role="status" className="form-success">
+        Login successful
+      </p>
+    );
   }
 
   return (
@@ -66,8 +109,14 @@ export default function LoginForm() {
         error={errors.password}
       />
 
-      <button type="submit" className="btn">
-        Log In
+      {formError && (
+        <p role="alert" className="form-error">
+          {formError}
+        </p>
+      )}
+
+      <button type="submit" className="btn" disabled={submitting}>
+        {submitting ? "Logging in…" : "Log In"}
       </button>
 
       <p className="form-link">
