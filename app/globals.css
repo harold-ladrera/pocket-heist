@@ -46,6 +46,9 @@ svg.logo {
 .btn:hover {
   @apply bg-secondary;
 }
+.btn:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
 .btn-gradient {
   @apply inline-flex items-center gap-2 h-10 pl-4 pr-4 rounded-[10px] text-base text-white tracking-tight bg-linear-to-r from-[#9810fa] to-[#e60076] transition-opacity;
 }
@@ -77,6 +80,12 @@ svg.logo {
 }
 .form-input[aria-invalid="true"] {
   @apply border-error;
+}
+.form-textarea {
+  @apply min-h-32 resize-y;
+}
+.form-status {
+  @apply mt-8 text-center text-body;
 }
 .form-error {
   @apply text-sm text-error;
