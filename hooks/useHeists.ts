@@ -15,7 +15,12 @@ import { COLLECTIONS, heistConverter, type Heist } from "@/types/firestore";
 
 export type HeistsQueryType = "active" | "assigned" | "expired";
 
-export function useHeists(type: HeistsQueryType): Heist[] {
+export interface UseHeistsResult {
+  heists: Heist[];
+  loading: boolean;
+}
+
+export function useHeists(type: HeistsQueryType): UseHeistsResult {
   const { user } = useUser();
   const uid = user?.uid;
 
@@ -75,5 +80,11 @@ export function useHeists(type: HeistsQueryType): Heist[] {
     );
   }, [key, type, uid]);
 
-  return key !== null && result.key === key ? result.heists : [];
+  const isCurrent = key !== null && result.key === key;
+
+  // no key means no query (no user), so there is nothing to wait for
+  return {
+    heists: isCurrent ? result.heists : [],
+    loading: key !== null && !isCurrent,
+  };
 }

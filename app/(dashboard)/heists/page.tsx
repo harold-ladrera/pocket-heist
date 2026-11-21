@@ -1,34 +1,76 @@
 "use client";
 
+import { Clock, Target } from "lucide-react";
+import HeistCard from "@/components/HeistCard";
+import HeistCardSkeleton from "@/components/HeistCardSkeleton";
 import { useHeists } from "@/hooks/useHeists";
+import type { Heist } from "@/types/firestore";
 
-export default function HeistsPage() {
-  const activeHeists = useHeists("active");
-  const assignedHeists = useHeists("assigned");
-  const expiredHeists = useHeists("expired");
+const SKELETON_COUNT = 3;
+
+interface HeistGridProps {
+  heists: Heist[];
+  loading: boolean;
+  emptyMessage: string;
+}
+
+function HeistGrid({ heists, loading, emptyMessage }: HeistGridProps) {
+  if (loading) {
+    return (
+      <div className="heist-grid">
+        {Array.from({ length: SKELETON_COUNT }, (_, i) => (
+          <HeistCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  }
+
+  if (heists.length === 0) {
+    return <p className="heist-empty">{emptyMessage}</p>;
+  }
 
   return (
-    <div className="page-content">
+    <div className="heist-grid">
+      {heists.map((heist) => (
+        <HeistCard key={heist.id} heist={heist} />
+      ))}
+    </div>
+  );
+}
+
+export default function HeistsPage() {
+  const active = useHeists("active");
+  const assigned = useHeists("assigned");
+  const expired = useHeists("expired");
+
+  return (
+    <div className="page-content heist-sections">
       <div className="active-heists">
-        <h2>Your Active Heists</h2>
-        <ul>
-          {activeHeists.map((heist) => (
-            <li key={heist.id}>{heist.title}</li>
-          ))}
-        </ul>
+        <h2 className="heist-section-title">
+          <Clock size={24} aria-hidden="true" />
+          Your Active Heists
+        </h2>
+        <HeistGrid
+          heists={active.heists}
+          loading={active.loading}
+          emptyMessage="No active heists right now."
+        />
       </div>
       <div className="assigned-heists">
-        <h2>Heists You&apos;ve Assigned</h2>
-        <ul>
-          {assignedHeists.map((heist) => (
-            <li key={heist.id}>{heist.title}</li>
-          ))}
-        </ul>
+        <h2 className="heist-section-title">
+          <Target size={24} aria-hidden="true" />
+          Heists You&apos;ve Assigned
+        </h2>
+        <HeistGrid
+          heists={assigned.heists}
+          loading={assigned.loading}
+          emptyMessage="You haven't assigned any heists."
+        />
       </div>
       <div className="expired-heists">
         <h2>All Expired Heists</h2>
         <ul>
-          {expiredHeists.map((heist) => (
+          {expired.heists.map((heist) => (
             <li key={heist.id}>{heist.title}</li>
           ))}
         </ul>
