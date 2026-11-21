@@ -91,14 +91,22 @@ describe("useHeists", () => {
       useUser.mockReturnValue({ user: null, loading: false });
       const { result } = renderHook(() => useHeists(type));
 
-      expect(result.current).toEqual([]);
+      expect(result.current).toEqual({ heists: [], loading: false });
       expect(onSnapshot).not.toHaveBeenCalled();
     },
   );
 
-  it("returns an empty array before the first snapshot", () => {
+  it("returns no heists and loading before the first snapshot", () => {
     const { result } = renderHook(() => useHeists("active"));
-    expect(result.current).toEqual([]);
+    expect(result.current).toEqual({ heists: [], loading: true });
+  });
+
+  it("stops loading once the first snapshot arrives, even when empty", () => {
+    const { result } = renderHook(() => useHeists("active"));
+    const onNext = onSnapshot.mock.calls[0][1];
+
+    act(() => onNext(snapshotOf([])));
+    expect(result.current).toEqual({ heists: [], loading: false });
   });
 
   it("updates the returned array when the listener emits", () => {
@@ -106,10 +114,13 @@ describe("useHeists", () => {
     const onNext = onSnapshot.mock.calls[0][1];
 
     act(() => onNext(snapshotOf([heist("1"), heist("2")])));
-    expect(result.current.map((h) => h.title)).toEqual(["Heist 1", "Heist 2"]);
+    expect(result.current.heists.map((h) => h.title)).toEqual([
+      "Heist 1",
+      "Heist 2",
+    ]);
 
     act(() => onNext(snapshotOf([heist("3")])));
-    expect(result.current.map((h) => h.title)).toEqual(["Heist 3"]);
+    expect(result.current.heists.map((h) => h.title)).toEqual(["Heist 3"]);
   });
 
   it("unsubscribes on unmount", () => {
@@ -135,7 +146,7 @@ describe("useHeists", () => {
 
     act(() => onError(new Error("missing index")));
 
-    expect(result.current).toEqual([]);
+    expect(result.current).toEqual({ heists: [], loading: false });
     expect(logged).toHaveBeenCalled();
   });
 });

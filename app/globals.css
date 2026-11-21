@@ -102,3 +102,16 @@ svg.logo {
 .form-link a:hover {
   @apply underline;
 }
+/* heists page */
+.heist-sections {
+  @apply flex flex-col gap-12;
+}
+.heist-section-title {
+  @apply flex items-center gap-2 mb-6 text-base font-normal;
+}
+.heist-grid {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 items-start;
+}
+.heist-empty {
+  @apply text-sm text-body;
+}

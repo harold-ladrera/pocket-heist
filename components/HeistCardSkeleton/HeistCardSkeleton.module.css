@@ -1,0 +1,25 @@
+@reference "../../app/globals.css";
+
+.card {
+  @apply flex flex-col gap-3 p-[21px] bg-lighter border border-[#1e2939] rounded-[10px];
+}
+
+.title {
+  @apply h-6 w-4/5 rounded-md bg-[#1e2939] animate-pulse;
+}
+
+.meta {
+  @apply flex flex-col gap-2;
+}
+
+.line {
+  @apply h-5 rounded-md bg-[#1e2939] animate-pulse;
+}
+
+.short {
+  width: 45%;
+}
+
+.medium {
+  width: 70%;
+}

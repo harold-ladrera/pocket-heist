@@ -1,0 +1,41 @@
+@reference "../../app/globals.css";
+
+.card {
+  @apply flex flex-col gap-3 p-[21px] bg-lighter border border-[#1e2939] rounded-[10px];
+}
+
+.titleRow {
+  @apply flex items-start justify-between gap-2;
+}
+
+.title {
+  @apply text-base leading-6 tracking-tight text-heading break-words;
+}
+
+.title:hover {
+  @apply text-primary;
+}
+
+.clock {
+  @apply shrink-0 mt-1 text-primary;
+}
+
+.meta {
+  @apply flex flex-col gap-2 text-sm leading-5 text-body;
+}
+
+.row {
+  @apply flex items-center gap-2 h-5;
+}
+
+.recipient {
+  @apply text-primary;
+}
+
+.author {
+  @apply text-secondary;
+}
+
+.timeLeft {
+  @apply text-primary;
+}
