@@ -1,0 +1,23 @@
+@reference "../../app/globals.css";
+
+.siteFooter {
+  @apply relative bg-light px-2 py-6 text-sm;
+}
+
+/* gradient border along the top edge */
+.siteFooter::before {
+  content: "";
+  @apply absolute inset-x-0 top-0 h-px bg-linear-to-r from-[#9810fa] to-[#e60076];
+}
+
+.inner {
+  @apply mx-auto max-w-6xl flex flex-col items-center gap-1 text-center;
+}
+
+.brand {
+  @apply font-bold text-heading;
+}
+
+svg.logo {
+  display: inline-block;
+}

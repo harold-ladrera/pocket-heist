@@ -24,9 +24,19 @@ h1, h2, h3, h4 {
 }
 
 /* generic layout styles */
+.public-layout {
+  @apply flex flex-col min-h-lvh;
+}
 .public {
+  @apply flex flex-1 flex-col;
+
   h1 {
     @apply text-4xl;
+  }
+
+  /* fill the space above the footer instead of forcing a full viewport height */
+  .center-content {
+    @apply flex-1 min-h-0;
   }
 }
 svg.logo {
