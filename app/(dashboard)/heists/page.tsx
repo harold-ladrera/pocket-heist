@@ -1,6 +1,8 @@
 "use client";
 
-import { Clock, Target } from "lucide-react";
+import { Clock, History, Target } from "lucide-react";
+import ExpiredHeistCard from "@/components/ExpiredHeistCard";
+import ExpiredHeistCardSkeleton from "@/components/ExpiredHeistCardSkeleton";
 import HeistCard from "@/components/HeistCard";
 import HeistCardSkeleton from "@/components/HeistCardSkeleton";
 import { useHeists } from "@/hooks/useHeists";
@@ -38,6 +40,36 @@ function HeistGrid({ heists, loading, emptyMessage }: HeistGridProps) {
   );
 }
 
+function ExpiredHeistList({
+  heists,
+  loading,
+}: Omit<HeistGridProps, "emptyMessage">) {
+  if (loading) {
+    return (
+      <div className="heist-list" role="status" aria-busy="true">
+        <span className="sr-only">Loading expired heists</span>
+        {Array.from({ length: SKELETON_COUNT }, (_, i) => (
+          <ExpiredHeistCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  }
+
+  if (heists.length === 0) {
+    return <p className="heist-empty">No expired heists.</p>;
+  }
+
+  return (
+    <ul className="heist-list">
+      {heists.map((heist) => (
+        <li key={heist.id}>
+          <ExpiredHeistCard heist={heist} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function HeistsPage() {
   const active = useHeists("active");
   const assigned = useHeists("assigned");
@@ -68,12 +100,11 @@ export default function HeistsPage() {
         />
       </div>
       <div className="expired-heists">
-        <h2>All Expired Heists</h2>
-        <ul>
-          {expired.heists.map((heist) => (
-            <li key={heist.id}>{heist.title}</li>
-          ))}
-        </ul>
+        <h2 className="heist-section-title">
+          <History size={24} aria-hidden="true" />
+          All Expired Heists
+        </h2>
+        <ExpiredHeistList heists={expired.heists} loading={expired.loading} />
       </div>
     </div>
   );

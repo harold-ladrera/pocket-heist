@@ -106,17 +106,46 @@ describe("HeistsPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps expired heists as a plain title list without cards", () => {
+  it("renders expired heists as cards linking to their details page", () => {
     mockResults({
       active: loaded([heist("1", "Steal the crown")]),
       assigned: loaded([]),
-      expired: loaded([heist("4", "Old job")]),
+      expired: loaded([heist("4", "Old job"), heist("5", "Older job")]),
     });
     const section = renderPage();
 
-    expect(section("expired-heists").getByText("Old job")).toBeInTheDocument();
+    expect(section("expired-heists").getAllByRole("article")).toHaveLength(2);
+    expect(
+      section("expired-heists").getByRole("link", { name: "Old job" }),
+    ).toHaveAttribute("href", "/heists/4");
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+  });
+
+  it("shows skeleton cards while expired heists are loading", () => {
+    mockResults({
+      active: loaded([]),
+      assigned: loaded([]),
+      expired: loading(),
+    });
+    const section = renderPage();
+
+    const status = section("expired-heists").getByRole("status");
+    expect(status).toHaveAttribute("aria-busy", "true");
+    expect(status).toHaveTextContent("Loading expired heists");
+    expect(status.querySelectorAll('[aria-hidden="true"]')).toHaveLength(3);
     expect(section("expired-heists").queryAllByRole("article")).toHaveLength(0);
-    expect(section("expired-heists").queryByRole("link")).toBeNull();
-    expect(screen.getAllByRole("article")).toHaveLength(1);
+  });
+
+  it("shows an empty-state message when there are no expired heists", () => {
+    mockResults({
+      active: loaded([]),
+      assigned: loaded([]),
+      expired: loaded([]),
+    });
+    const section = renderPage();
+
+    expect(
+      section("expired-heists").getByText(/no expired heists/i),
+    ).toBeInTheDocument();
   });
 });

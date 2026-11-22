@@ -112,6 +112,9 @@ svg.logo {
 .heist-grid {
   @apply grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 items-start;
 }
+.heist-list {
+  @apply flex flex-col gap-4;
+}
 .heist-empty {
   @apply text-sm text-body;
 }
