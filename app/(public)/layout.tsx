@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useUser } from "@/hooks/useUser";
 
 // components
+import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 
 export default function PublicLayout({
@@ -28,5 +29,10 @@ export default function PublicLayout({
     return <Loader />;
   }
 
-  return <main className="public">{children}</main>;
+  return (
+    <div className="public-layout">
+      <main className="public">{children}</main>
+      <Footer />
+    </div>
+  );
 }

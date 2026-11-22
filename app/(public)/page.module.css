@@ -1,7 +1,7 @@
 @reference "../globals.css";
 
 .page {
-  @apply mx-auto flex min-h-lvh w-full max-w-6xl flex-col justify-center gap-24 px-6 py-16;
+  @apply mx-auto flex flex-1 w-full max-w-6xl flex-col justify-center gap-24 px-6 py-16;
 }
 
 /* hero */
