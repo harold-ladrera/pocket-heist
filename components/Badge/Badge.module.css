@@ -1,0 +1,21 @@
+@reference "../../app/globals.css";
+
+.badge {
+  @apply inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full text-dark text-xs font-bold select-none;
+}
+
+.primary {
+  @apply bg-primary;
+}
+
+.secondary {
+  @apply bg-secondary;
+}
+
+.success {
+  @apply bg-success;
+}
+
+.error {
+  @apply bg-error;
+}
