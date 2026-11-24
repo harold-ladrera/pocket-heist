@@ -52,8 +52,8 @@ export default function Home() {
             cket Heist
           </div>
           <h1 className={styles.title}>
-            Small heists.
-            <span>Big mischief.</span>
+            Think small.
+            <span>Steal big laughs.</span>
           </h1>
           <p className={styles.lead}>
             The secret game your whole office is already playing. Plan
