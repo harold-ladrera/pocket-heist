@@ -23,4 +23,13 @@ describe("Footer", () => {
       screen.getByText("Tiny missions. Big office mischief."),
     ).toBeInTheDocument();
   });
+
+  it("renders the copyright notice with the current year", () => {
+    render(<Footer />);
+
+    const year = new Date().getFullYear();
+    expect(
+      screen.getByText(`© ${year} Pocket Heist. All rights reserved.`),
+    ).toBeInTheDocument();
+  });
 });

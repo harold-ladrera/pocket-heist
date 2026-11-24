@@ -10,6 +10,9 @@ export default function Footer() {
           cket Heist
         </p>
         <p>Tiny missions. Big office mischief.</p>
+        <p className={styles.copyright}>
+          &copy; {new Date().getFullYear()} Pocket Heist. All rights reserved.
+        </p>
       </div>
     </footer>
   );
