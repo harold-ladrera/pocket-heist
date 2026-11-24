@@ -1,15 +1,15 @@
 @reference "../globals.css";
 
 .page {
-  @apply mx-auto flex flex-1 w-full max-w-6xl flex-col justify-center gap-24 px-6 py-16;
+  @apply mx-auto flex flex-1 w-full max-w-6xl flex-col justify-center gap-32 px-6 py-24;
 }
 
 /* hero */
 .hero {
-  @apply grid items-center gap-14 lg:grid-cols-[1.05fr_1fr];
+  @apply grid items-center gap-20 lg:grid-cols-[1.05fr_1fr];
 }
 .intro {
-  @apply flex flex-col items-start gap-6;
+  @apply flex flex-col items-start gap-8;
 }
 .title {
   @apply text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl;
@@ -21,10 +21,10 @@
   @apply flex items-center text-xl font-semibold text-heading;
 }
 .lead {
-  @apply max-w-md text-lg leading-relaxed;
+  @apply max-w-md text-lg leading-loose;
 }
 .actions {
-  @apply mt-2 flex flex-wrap items-center gap-6;
+  @apply mt-4 flex flex-wrap items-center gap-8;
 }
 .cta {
   @apply h-12 px-6 text-lg font-medium;
@@ -41,7 +41,7 @@
 
 /* mission log preview */
 .log {
-  @apply flex flex-col gap-3 rounded-2xl border border-lighter bg-light p-5;
+  @apply flex flex-col gap-4 rounded-2xl border border-lighter bg-light p-8;
 }
 .logHeader {
   @apply flex items-center justify-between px-1 pb-2 text-sm;
@@ -75,7 +75,7 @@
 
 /* how it works: a real sequence, so the steps are numbered */
 .steps {
-  @apply grid gap-10 border-t border-lighter pt-12 md:grid-cols-3;
+  @apply grid gap-12 border-t border-lighter pt-16 md:grid-cols-3;
 }
 .step {
   @apply flex flex-col gap-2;
