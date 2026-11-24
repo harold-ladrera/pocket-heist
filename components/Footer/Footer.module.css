@@ -18,6 +18,10 @@
   @apply font-bold text-heading;
 }
 
+.copyright {
+  @apply text-xs opacity-70;
+}
+
 svg.logo {
   display: inline-block;
 }
