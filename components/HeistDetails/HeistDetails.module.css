@@ -1,0 +1,45 @@
+@reference "../../app/globals.css";
+
+.details {
+  @apply flex flex-col gap-6 p-6 bg-lighter border border-[#1e2939] rounded-[10px];
+}
+
+.title {
+  @apply text-2xl leading-8 tracking-tight text-heading break-words;
+}
+
+.meta {
+  @apply grid grid-cols-2 gap-4 text-sm leading-5 text-body;
+}
+
+.item {
+  @apply flex flex-col gap-1;
+}
+
+.label {
+  @apply flex items-center gap-2 text-xs uppercase tracking-wide text-body;
+}
+
+.recipient {
+  @apply text-primary;
+}
+
+.author {
+  @apply text-secondary;
+}
+
+.timeLeft {
+  @apply text-primary;
+}
+
+.overdue {
+  @apply text-red-400;
+}
+
+.description {
+  @apply flex flex-col gap-2;
+}
+
+.body {
+  @apply text-base leading-6 text-body whitespace-pre-wrap break-words;
+}
